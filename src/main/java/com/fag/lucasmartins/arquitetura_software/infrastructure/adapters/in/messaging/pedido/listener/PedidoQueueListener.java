@@ -1,4 +1,4 @@
-package com.fag.lucasmartins.arquitetura_software.infrastructure.adapters.in.messaging.pedido;
+package com.fag.lucasmartins.arquitetura_software.infrastructure.adapters.in.messaging.pedido.listener;
 
 import com.fag.lucasmartins.arquitetura_software.application.ports.in.service.PedidoServicePort;
 import com.fag.lucasmartins.arquitetura_software.infrastructure.adapters.in.messaging.pedido.dto.PedidoEventDTO;
@@ -28,6 +28,7 @@ public class PedidoQueueListener {
             System.out.println(">>> SUCESSO: Mensagem SQS processada. Cliente: " + message.customerId());
         } catch (Exception e) {
             System.err.println("Erro ao processar SQS: " + e.getMessage());
+            throw e;
         }
     }
 }
